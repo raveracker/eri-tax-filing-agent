@@ -1,0 +1,132 @@
+openapi: 3.0.3
+info:
+  title: ERI ITR Validation and Submission APIs
+  version: "1.1"
+  description: Validate and submit ITRs for the current assessment year.
+servers:
+  - url: 
+paths:
+  /itrweb/auth/v0.1/returns/validate:
+    post:
+      summary: Validate ITR
+      description: Validate ITR payload. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Validation response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidateResponse"
+  /itrweb/auth/v0.1/returns/submit:
+    post:
+      summary: Submit ITR
+      description: Validate and submit ITR payload. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Submission response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SubmitResponse"
+components:
+  parameters:
+    ClientId:
+      name: clientId
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    ClientSecret:
+      name: clientSecret
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AuthToken:
+      name: authToken
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AccessMode:
+      name: accessMode
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+  schemas:
+    Envelope:
+      type: object
+      required: [data, sign, eriUserId]
+      properties:
+        data:
+          type: string
+          description: Base64-encoded JSON payload for the specific API.
+        sign:
+          type: string
+          description: DSC signature of the data payload.
+        eriUserId:
+          type: string
+    ValidateResponse:
+      type: object
+      properties:
+        serviceName:
+          type: string
+        pan:
+          type: string
+        header:
+          type: object
+        messages:
+          type: array
+          items:
+            type: object
+        errors:
+          type: array
+          items:
+            type: object
+        arnNumber:
+          type: string
+          nullable: true
+        successFlag:
+          type: boolean
+        transactionNo:
+          type: string
+    SubmitResponse:
+      type: object
+      properties:
+        serviceName:
+          type: string
+        arnNumber:
+          type: string
+        successFlag:
+          type: boolean
+        transactionNo:
+          type: string
+        httpStatus:
+          type: string

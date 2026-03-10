@@ -1,0 +1,8 @@
+{
+  "messages": [
+    { "code": "EF00011", "type": "ERROR", "desc": "Please enter valid PAN", "fieldName": "pan" }
+  ],
+  "errors": [],
+  "successFlag": false,
+  "httpStatus": "REJECTED"
+}

@@ -1,0 +1,175 @@
+openapi: 3.0.3
+info:
+  title: ERI Add Client APIs
+  version: "1.1"
+  description: Add client, validate OTP, register client, and validate registration OTP.
+servers:
+  - url: 
+paths:
+  /itrweb/auth/v0.1/client/addClient:
+    post:
+      summary: Add client
+      description: Initiate adding a registered taxpayer. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Add client response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+  /itrweb/auth/v0.1/client/validateClientOtp:
+    post:
+      summary: Validate client OTP
+      description: Validate OTP for addClient flow.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Validate OTP response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+  /itrweb/auth/v0.1/client/registerClient:
+    post:
+      summary: Register client
+      description: Register a new taxpayer. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Register client response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RegisterClientResponse"
+  /itrweb/auth/v0.1/client/validateRegOtp:
+    post:
+      summary: Validate registration OTP
+      description: Validate SMS/email OTP for registration.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Validate registration OTP response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+components:
+  parameters:
+    ClientId:
+      name: clientId
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    ClientSecret:
+      name: clientSecret
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AuthToken:
+      name: authToken
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AccessMode:
+      name: accessMode
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+  schemas:
+    Envelope:
+      type: object
+      required: [data, sign, eriUserId]
+      properties:
+        data:
+          type: string
+          description: Base64-encoded JSON payload for the specific API.
+        sign:
+          type: string
+          description: DSC signature of the data payload.
+        eriUserId:
+          type: string
+    BasicResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+        errors:
+          type: array
+          items:
+            type: object
+        successFlag:
+          type: boolean
+        transactionId:
+          type: string
+        httpStatus:
+          type: string
+    RegisterClientResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+        errors:
+          type: array
+          items:
+            type: object
+        successFlag:
+          type: boolean
+        smsTransactionId:
+          type: string
+        emailTransactionId:
+          type: string
+        httpStatus:
+          type: string

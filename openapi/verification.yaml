@@ -1,0 +1,134 @@
+openapi: 3.0.3
+info:
+  title: ERI Verification APIs
+  version: "1.1"
+  description: Update verification mode, generate EVC, and verify EVC/OTP.
+servers:
+  - url: 
+paths:
+  /itrweb/auth/v0.1/everify/updateVerMode:
+    post:
+      summary: Update verification mode
+      description: Update verification mode after ITR submission. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Update verification response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+  /itrweb/auth/v0.1/everify/generateEvc:
+    post:
+      summary: Generate EVC
+      description: Generate EVC or Aadhaar OTP. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Generate EVC response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+  /itrweb/auth/v0.1/everify/verifyEvc:
+    post:
+      summary: Verify EVC/OTP
+      description: Verify the return using EVC/OTP. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AuthToken"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Verify EVC response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BasicResponse"
+components:
+  parameters:
+    ClientId:
+      name: clientId
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    ClientSecret:
+      name: clientSecret
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AuthToken:
+      name: authToken
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AccessMode:
+      name: accessMode
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+  schemas:
+    Envelope:
+      type: object
+      required: [data, sign, eriUserId]
+      properties:
+        data:
+          type: string
+          description: Base64-encoded JSON payload for the specific API.
+        sign:
+          type: string
+          description: DSC signature of the data payload.
+        eriUserId:
+          type: string
+    BasicResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            type: object
+        errors:
+          type: array
+          items:
+            type: object
+        successFlag:
+          type: boolean
+        transactionId:
+          type: string
+        httpStatus:
+          type: string

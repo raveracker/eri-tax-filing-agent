@@ -1,0 +1,8 @@
+{
+  "messages": [
+    { "code": "EF00016", "type": "REMARK", "desc": "OTP expired", "fieldName": null }
+  ],
+  "errors": [],
+  "successFlag": false,
+  "httpStatus": "REJECTED"
+}

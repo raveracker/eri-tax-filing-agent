@@ -1,0 +1,156 @@
+openapi: 3.0.3
+info:
+  title: ERI Authentication APIs
+  version: "1.1"
+  description: Login and Logout APIs for ERI sessions. Base paths are placeholders where the source docs say URL is TBD.
+servers:
+  - url: 
+paths:
+  /login:
+    post:
+      summary: Login
+      description: Establish an ERI session. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AccessMode"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+            examples:
+              login:
+                value:
+                  data: "<base64-json>"
+                  sign: "<dsc-signature>"
+                  eriUserId: "ERI123"
+      responses:
+        "200":
+          description: Login response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+  /logout:
+    post:
+      summary: Logout
+      description: Terminate an ERI session. `data` is Base64-encoded JSON.
+      parameters:
+        - $ref: "#/components/parameters/ClientId"
+        - $ref: "#/components/parameters/ClientSecret"
+        - $ref: "#/components/parameters/AccessMode"
+        - $ref: "#/components/parameters/AuthToken"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Envelope"
+      responses:
+        "200":
+          description: Logout successful (no body)
+components:
+  parameters:
+    ClientId:
+      name: clientId
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    ClientSecret:
+      name: clientSecret
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AccessMode:
+      name: accessMode
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+    AuthToken:
+      name: authToken
+      in: header
+      required: true
+      schema:
+        type: string
+      example: 
+  schemas:
+    Envelope:
+      type: object
+      required: [data, sign, eriUserId]
+      properties:
+        data:
+          type: string
+          description: Base64-encoded JSON payload for the specific API.
+        sign:
+          type: string
+          description: DSC signature of the data payload.
+        eriUserId:
+          type: string
+    LoginData:
+      type: object
+      required: [serviceName, entity, pass]
+      properties:
+        serviceName:
+          type: string
+          example: EriLoginService
+        entity:
+          type: string
+          description: ERI userId (ERI2) or PAN (ERI3)
+        pass:
+          type: string
+          description: Encrypted password
+        otpSourceFlag:
+          type: string
+          description: E=eFiling OTP, A=Aadhaar OTP
+        otp:
+          type: string
+        transactionId:
+          type: string
+    LogoutData:
+      type: object
+      required: [serviceName, entity]
+      properties:
+        serviceName:
+          type: string
+          example: EriLogoutService
+        entity:
+          type: string
+        pan:
+          type: string
+    Message:
+      type: object
+      properties:
+        code:
+          type: string
+        type:
+          type: string
+        desc:
+          type: string
+        fieldName:
+          type: string
+          nullable: true
+    LoginResponse:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/Message"
+        errors:
+          type: array
+          items:
+            $ref: "#/components/schemas/Message"
+        entity:
+          type: string
+        transactionId:
+          type: string
+        autkn:
+          type: string

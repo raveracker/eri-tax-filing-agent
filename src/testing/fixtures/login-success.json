@@ -1,0 +1,9 @@
+{
+  "messages": [
+    { "code": "EF00000", "type": "INFO", "desc": "OK", "fieldName": null }
+  ],
+  "errors": [],
+  "entity": "ERA2343353",
+  "transactionId": "",
+  "autkn": "randomAuthToken"
+}

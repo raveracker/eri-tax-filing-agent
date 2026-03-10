@@ -1,0 +1,10 @@
+{
+  "serviceName": "EriValidateItr",
+  "pan": "ABCDE1234F",
+  "header": { "formName": null },
+  "messages": [],
+  "errors": [],
+  "arnNumber": null,
+  "successFlag": true,
+  "transactionNo": "ITR000000004862"
+}
